@@ -1,0 +1,113 @@
+{
+ "hinweis": "Alle 2^n Belegungen aus der Rückwärtsinduktion; Abweichungen der Vorhersage je Spiel und Wertetabelle.",
+ "rows": [
+  {
+   "n": 17,
+   "belegungen": 131072,
+   "p": {
+    "turtles": 4096,
+    "ruler": 4096,
+    "zwei": 65792
+   },
+   "abweichungen": {
+    "turtles": {
+     "turtles": 0,
+     "ruler": 7680,
+     "null": 126976
+    },
+    "ruler": {
+     "turtles": 7680,
+     "ruler": 0,
+     "null": 126976
+    },
+    "zwei": {
+     "turtles": 65792,
+     "ruler": 65792,
+     "null": 65280
+    }
+   },
+   "zwei_gesetz_gilt": true
+  },
+  {
+   "n": 18,
+   "belegungen": 262144,
+   "p": {
+    "turtles": 8192,
+    "ruler": 8192,
+    "zwei": 131328
+   },
+   "abweichungen": {
+    "turtles": {
+     "turtles": 0,
+     "ruler": 15360,
+     "null": 253952
+    },
+    "ruler": {
+     "turtles": 15360,
+     "ruler": 0,
+     "null": 253952
+    },
+    "zwei": {
+     "turtles": 131328,
+     "ruler": 131328,
+     "null": 130816
+    }
+   },
+   "zwei_gesetz_gilt": true
+  },
+  {
+   "n": 19,
+   "belegungen": 524288,
+   "p": {
+    "turtles": 16384,
+    "ruler": 16384,
+    "zwei": 262144
+   },
+   "abweichungen": {
+    "turtles": {
+     "turtles": 0,
+     "ruler": 30720,
+     "null": 507904
+    },
+    "ruler": {
+     "turtles": 30720,
+     "ruler": 0,
+     "null": 507904
+    },
+    "zwei": {
+     "turtles": 262144,
+     "ruler": 262144,
+     "null": 262144
+    }
+   },
+   "zwei_gesetz_gilt": true
+  },
+  {
+   "n": 20,
+   "belegungen": 1048576,
+   "p": {
+    "turtles": 32768,
+    "ruler": 32768,
+    "zwei": 523776
+   },
+   "abweichungen": {
+    "turtles": {
+     "turtles": 0,
+     "ruler": 61440,
+     "null": 1015808
+    },
+    "ruler": {
+     "turtles": 61440,
+     "ruler": 0,
+     "null": 1015808
+    },
+    "zwei": {
+     "turtles": 523776,
+     "ruler": 523776,
+     "null": 524800
+    }
+   },
+   "zwei_gesetz_gilt": true
+  }
+ ]
+}
