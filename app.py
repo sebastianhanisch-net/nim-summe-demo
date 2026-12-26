@@ -74,7 +74,7 @@ def _coin_summary(game, n):
     return devs, K.p_count(win), law
 
 
-@st.cache_data(show_spinner="Die Einzelwerte der Münzen werden über das Produktspiel mit einem Nim-Haufen gerechnet (rund eine Sekunde) ...")
+@st.cache_data(show_spinner="Die Einzelwerte der Münzen werden aus der Summe mit einem Nim-Haufen gerechnet (rund eine Sekunde) ...")
 def _coin_values(game):
     return [K.coin_value_via_product(game, i, C.HEAP_LIMIT_PRODUCT) for i in range(1, C.VALUE_COINS_MAX + 1)]
 
@@ -105,7 +105,7 @@ with st.container(key="kopf"):
     st.title("🧩 Nim und die Nim-Summe")
 st.markdown(
     """
-**Nim** ist das einfachste unparteiische Spiel: **k Haufen** Steine, wer am Zug ist, nimmt mindestens einen Stein aus **einem** Haufen, und **wer nicht mehr ziehen kann, verliert**
+**Nim** ist ein unparteiisches Spiel mit sehr einfachen Regeln: **k Haufen** Steine, wer am Zug ist, nimmt mindestens einen Stein aus **einem** Haufen, und **wer nicht mehr ziehen kann, verliert**
 (Normalspiel). Diese Demo rechnet zuerst die **Wahrheit** (vollständige Rückwärtsinduktion über alle Stellungen, ohne XOR) und hält danach die **Nim-Summe** (das XOR der
 Haufengrößen) dagegen. Drei Reiter: **Nim** (dazu die Falle „Regel aus einer Zelle“), **Nim in Verkleidung** (Münzspiele, in denen die Summe versteckt ist) und
 **Nim lernen** (ein Netz kann die Regel darstellen; in dem gemessenen Aufbau lernt ein trainiertes Netz sie nur bis etwa k = 6).
@@ -281,8 +281,8 @@ Die Vorhersage lautet: Eine Belegung ist **P genau dann, wenn das XOR der Werte 
     shown = min(coins, C.VALUE_COINS_MAX)
     values_product = _coin_values(game)[:shown]
     table_values = [K.VALUE_FUNCTIONS[table](i) for i in range(1, shown + 1)]
-    st.markdown(f"**Wert je Münze** (Münzen 1 bis {shown}): links der Einzelwert über das Produktspiel mit einem Nim-Haufen (die Haufengröße, bei der „Münze i allein auf Kopf“ plus Haufen P ist), rechts die gewählte Wertetabelle.")
-    st.dataframe([{"Münze": i, "Wert aus der Wahrheit (Produktspiel)": v, "Wert der gewählten Tabelle": t} for i, v, t in zip(range(1, shown + 1), values_product, table_values)],
+    st.markdown(f"**Wert je Münze** (Münzen 1 bis {shown}): links der Einzelwert aus der Summe mit einem Nim-Haufen (die Haufengröße, bei der „Münze i allein auf Kopf“ plus Haufen P ist), rechts die gewählte Wertetabelle.")
+    st.dataframe([{"Münze": i, "Wert aus der Wahrheit (mit Nim-Haufen)": v, "Wert der gewählten Tabelle": t} for i, v, t in zip(range(1, shown + 1), values_product, table_values)],
                  hide_index=True, width="stretch")
 
     heads = parse_stellung(st.session_state["koepfe"]) if st.session_state["koepfe"].strip() else ()
@@ -361,16 +361,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Gegeben und gesucht.** Gegeben sind $k$ Haufen mit Größen $h = (h_1, \dots, h_k)$, jeder mit $0 \le h_i \le n$. Gesucht ist, ob der Ziehende bei bestem Spiel gewinnt (**N**) oder verliert (**P**), und im Fall N ein Gewinnzug.
-
-| Symbol | Bedeutung |
-|---|---|
-| $h_i$ | Zahl der Steine im Haufen $i$ |
-| $\mathrm{Opt}(h)$ | Menge der Stellungen, die ein Zug erreicht (ein Haufen wird verkleinert) |
-| $\oplus$, $s$ | Nim-Summe (XOR) und $s = h_1 \oplus \dots \oplus h_k$ |
-| $w_i$ | Wert der Münze auf Platz $i$ in den Münzspielen |
-| $S_b$ | Zahl der Haufen, in denen Bit $b$ gesetzt ist (Spaltensumme) |
-
 **Wahrheit (Rückwärtsinduktion, ohne XOR).**
 
 $$P(h) \iff \forall\, h' \in \mathrm{Opt}(h):\ N(h')$$
@@ -401,8 +391,8 @@ $$P(\text{Belegung}) \iff \bigoplus_{i \,\text{mit Kopf}} w_i = 0$$
 
 $$\sum_{j=0}^{k-1} a_j \,\mathrm{ReLU}(S_b - j) = S_b \bmod 2, \qquad a_0 = 1,\ a_j = 2\,(-1)^j \ (j \ge 1)$$
 
-**Literatur (aus der Literatur, Zusammenfassung gelesen, vor Veröffentlichung am Original prüfen).** C. L. Bouton, „Nim, a game with a complete mathematical theory“, *Annals of Mathematics* (2) 3 (1901/02), S. 35 bis 39.
-Die Münzspiele Turning Turtles und Ruler stehen in Berlekamp, Conway, Guy: *Winning Ways for your Mathematical Plays* (1982); die Seitenangaben sind nicht geprüft. Die Spiegelregel, die Variante „zwei Köpfe auf einmal“ und das Netz sind eigene Messungen dieser Demo.
+**Literatur.** C. L. Bouton, „Nim, a game with a complete mathematical theory“, *Annals of Mathematics* (2) 3 (1901/02), S. 35 bis 39: Er führt den Beweis für drei Haufen aus und gibt die Regel für beliebig viele an.
+M. Ishikawa, T. Ohmoto, H. Tagawa, Y. Takayama, „Coin turning games on partially ordered sets“, arXiv 2602.13558 (2026): Turning Turtles und Ruler; nach H. Lenstra setzt sich der Wert einer Stellung aus den Werten der einzelnen Münzen zusammen; beim Ruler ist der Wert der Münze $i$ die größte Zweierpotenz, die $i$ teilt. Den Wert $i$ bei Turning Turtles nennt die Arbeit nicht, die Demo rechnet ihn selbst. Die Spiegelregel, die Variante „zwei Köpfe auf einmal“ und das Netz sind eigene Messungen dieser Demo.
         """
     )
 

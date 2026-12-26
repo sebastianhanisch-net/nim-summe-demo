@@ -105,7 +105,7 @@ def zwei_law_p(mask: int) -> bool:
 
 
 def coin_value_via_product(game: str, i: int, heap_limit: int = 16) -> int | None:
-    """Wert der Einzelmünze i über das Produktspiel (Münze i allein auf Kopf, daneben ein Nim-Haufen): die Haufengröße h, bei der die
+    """Wert der Einzelmünze i aus der Summe mit einem Nim-Haufen (Münze i allein auf Kopf, daneben ein Nim-Haufen): die Haufengröße h, bei der die
     Stellung P ist. Rückwärtsinduktion ohne XOR und ohne mex; None, wenn keine Größe bis `heap_limit` P ergibt, sonst genau eine."""
     options = OPTIONS[game]
     win = [bytearray(heap_limit + 1) for _ in range(1 << i)]

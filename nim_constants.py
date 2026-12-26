@@ -17,7 +17,7 @@ DEFAULT_REGEL = "xor"
 MUENZ_N_MIN, MUENZ_N_MAX, DEFAULT_MUENZ_N = 2, 16, 8
 MUENZ_FROZEN_N = (17, 18, 19, 20)
 DEFAULT_SPIEL, DEFAULT_TABELLE, DEFAULT_KOEPFE = "turtles", "turtles", "1, 3"
-VALUE_COINS_MAX = 10                           # Einzelwerte über das Produktspiel für die Münzen 1 bis 10 (Nim-Haufen bis 16)
+VALUE_COINS_MAX = 10                           # Einzelwerte aus der Summe mit einem Nim-Haufen für die Münzen 1 bis 10 (Nim-Haufen bis 16)
 HEAP_LIMIT_PRODUCT = 16
 
 NETZ_K_MIN, NETZ_K_MAX, DEFAULT_NETZ_K = 2, 12, 5

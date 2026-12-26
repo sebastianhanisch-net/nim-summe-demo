@@ -1,15 +1,13 @@
 # Nim und die Nim-Summe – Streamlit-Demo
 
-**[→ Zur Demo (Adresse vorgesehen)](https://sebastianhanisch-nim-summe-demo.streamlit.app/)**
+**[→ Demo live ausprobieren](https://sebastianhanisch-nim-summe-demo.streamlit.app/)**
 
 Stück der Linie **Kombinatorische Spiele** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Es ist die Wurzel der Linie: Nim im Normalspiel, die Nim-Summe als Regel und
 die Frage, was man an einer Regel prüfen kann und was nicht. Die Spiele sind hier selbst das Vehikel, es gibt keine Kulisse aus Logistik oder Betrieb. Würfel-Stellungen und Trainingsstichproben sind erfundene Zufallsdaten.
 
-Die Demo soll im Repository `github.com/sebastianhanisch-net/nim-summe-demo` liegen; die vorgesehene App-Adresse ist `sebastianhanisch-nim-summe-demo`. Repository und App sind noch nicht angelegt bzw. deployt, der Link oben gilt erst danach.
-
 ## Warum dieses Problem
 
-Nim ist das einfachste unparteiische Spiel: k Haufen, ein Zug nimmt mindestens einen Stein aus genau einem Haufen, wer nicht mehr ziehen kann, verliert (Normalspiel). Die Kernfrage: **Ist eine Stellung genau dann verloren für den Ziehenden (P), wenn die Nim-Summe (XOR der Haufengrößen) 0 ist, und wie sicher kann man das aus Zellen kleiner Größe wissen?**
+Nim ist ein unparteiisches Spiel mit sehr einfachen Regeln: k Haufen, ein Zug nimmt mindestens einen Stein aus genau einem Haufen, wer nicht mehr ziehen kann, verliert (Normalspiel). Die Kernfrage: **Ist eine Stellung genau dann verloren für den Ziehenden (P), wenn die Nim-Summe (XOR der Haufengrößen) 0 ist, und wie sicher kann man das aus Zellen kleiner Größe wissen?**
 Drei Reiter: **Nim** (Wahrheit gegen Regel, dazu die Falle „Regel aus einer Zelle“), **Nim in Verkleidung** (Münzspiele, in denen die Summe versteckt ist, und ein Gegenfall) und **Nim lernen** (ein Netz kann die Regel darstellen; in dem gemessenen Aufbau lernt ein trainiertes Netz sie nur bis etwa k = 6).
 
 ## Modell
@@ -17,7 +15,7 @@ Drei Reiter: **Nim** (Wahrheit gegen Regel, dazu die Falle „Regel aus einer Ze
 * **Wahrheit:** vollständige Rückwärtsinduktion über alle Stellungen, ohne XOR und ohne mex. P: jeder Zug führt nach N; N: ein Zug führt nach P; die Stellung ohne Zug ist P. Gerechnet wird über Multimengen (die Reihenfolge der Haufen spielt keine Rolle), gezählt in geordneten Stellungen (Gewichte k!/∏ Vielfachheiten).
 * **Regel:** Nim-Summe gleich 0 (Bouton, Annals of Mathematics 1901/02), erst nach der Wahrheit dagegen gehalten; Gewinnzug: ein Haufen h mit h ⊕ s < h wird auf h ⊕ s verkleinert (s ist die Nim-Summe).
 * **Drei Zähleinheiten, nie vermischt:** geordnete Stellungen (n+1)^k, Multimengen C(n+k, k), Komponentenzustände k(n+1). Die Live-Rechnung ist auf höchstens 100 000 Multimengen begrenzt.
-* **Münzspiele:** Münzen in einer Reihe, ein Zug dreht einen Kopf auf Zahl und ändert höchstens Plätze links davon. Turning Turtles (Münze links davon mitdrehen, Wert der Münze i ist i), Ruler (beliebig viele aufeinanderfolgende Münzen, die rechte muss Kopf sein; Wert ist die größte Zweierpotenz, die i teilt) und als Gegenfall die eigene Variante „zwei Köpfe auf einmal“. Wahrheit über alle 2^n Belegungen; die Einzelwerte der Münzen werden ohne mex über das Produktspiel mit einem Nim-Haufen bestimmt.
+* **Münzspiele:** Münzen in einer Reihe, ein Zug dreht einen Kopf auf Zahl und ändert höchstens Plätze links davon. Turning Turtles (Münze links davon mitdrehen, Wert der Münze i ist i), Ruler (beliebig viele aufeinanderfolgende Münzen, die rechte muss Kopf sein; Wert ist die größte Zweierpotenz, die i teilt) und als Gegenfall die eigene Variante „zwei Köpfe auf einmal“. Wahrheit über alle 2^n Belegungen; die Einzelwerte der Münzen werden ohne mex aus der Summe mit einem Nim-Haufen bestimmt.
 * **Netz:** k Haufen zu je 3 Bit (Größe 0 bis 7). Das Handnetz (3k ReLU-Einheiten, von Hand gebaut, nicht trainiert) bildet je Bit-Spalte die Parität der Spaltensumme ab. Das trainierte Netz hat eine verdeckte Schicht mit 128 tanh-Einheiten (Adam, Minibatch 256, Lernrate 0,003, 20 000 Schritte) und wird nur auf Stellungen getestet, die nicht im Training stehen. Training und Test sind ab k = 6 je zur Hälfte P; bei k = 3 bis 5 ist P knapp (Test bei k = 3: 21 P von 170 Stellungen, bei k = 4: 170 von 1 364, bei k = 5: 1 365 von 6 365).
   Die Kennzahl „Test-Median“ ist das Mittel aus Trefferquote auf P und Trefferquote auf N (je Zufalls-Seed, dann der Median über 5 Zufalls-Seeds); die Spalte „Training“ ist die einfache Trefferquote.
   Das Training steht ausschließlich in `tools/nim_make_tables.py`; die App trainiert nie, die Tests nur in einem Mini-Lauf (k = 2, 16 Einheiten, 200 Schritte) zur Prüfung des Optimierers.
@@ -45,7 +43,7 @@ Alle Zählzahlen sind in den Tests (`tests/test_claims.py` und die dort genannte
 | Wie weit gilt eine Regel aus einer Zelle? | Die **Spiegelregel** (die positiven Haufen zerfallen in gleiche Paare) stimmt bei zwei Haufen und übersieht bei k = 3, n = 30 840 von 931 P-Stellungen (90,2 %), nie eine falsche P-Aussage; kleinste Abweichung (1, 2, 3). Die Zahl hängt von n ab: bei k = 3 gibt es bei n = 2 keine Abweichung, und die Mehrheit der P-Stellungen wird erst ab n = 6 übersehen. Die **gerade Steinzahl** ist notwendig, aber nicht hinreichend: bei k = 3, n = 30 meldet sie 13 965 N-Stellungen fälschlich als P; schon bei k = 2 weicht sie ab, kleinste Abweichung (0, 2) (n = 7: 24 von 56 N-Stellungen als P gemeldet). | `test_core.py`, `test_claims.py` |
 | Zustandszahlen in den drei Einheiten | k = 5, n = 12: 371 293 geordnet, 6 188 Multimengen, 65 Komponentenzustände; k = 6, n = 9: 1 000 000 / 5 005 / 60; k = 3, n = 78: 493 039 / 85 320 / 237; k = 10, n = 9: 10 000 000 000 / 92 378 / 100. Die Faktoren geordnet zu Multimengen (60,0; 199,8; 5,8; 108 250,9) sind Symmetrie, kein Vergleich zweier Verfahren. | `test_claims.py`, `test_core.py` |
 | Größtes n je Haufenzahl bei höchstens 100 000 Multimengen | k = 2 bis 12: 445, 82, 36, 23, 16, 13, 11, 10, 9, 8, 7 (die App begrenzt n zusätzlich auf 100) | `test_core.py`, `test_claims.py` |
-| Münzen: Turtles und Ruler | Mit den richtigen Werten **0 Abweichungen auf allen 2^n Belegungen bis n = 20**; P-Zahl 2^(n − Bitlänge von n). Einzelwerte (ohne mex über das Produktspiel, Münzen 1 bis 10): Turtles 1 bis 10, Ruler 1, 2, 1, 4, 1, 2, 1, 8, 1, 2. | `test_coins.py`, `test_claims.py` |
+| Münzen: Turtles und Ruler | Mit den richtigen Werten **0 Abweichungen auf allen 2^n Belegungen bis n = 20**; P-Zahl 2^(n − Bitlänge von n). Einzelwerte (ohne mex aus der Summe mit einem Nim-Haufen, Münzen 1 bis 10): Turtles 1 bis 10, Ruler 1, 2, 1, 4, 1, 2, 1, 8, 1, 2. | `test_coins.py`, `test_claims.py` |
 | Münzen: die Falle und der Gegenfall (Abweichungen) | Abweichungen unter allen 2^n Belegungen, je Spiel mit seinen P-Belegungen: n = 8: 24 (Ruler-Werte auf Turtles, 16 P-Belegungen) und 120 (zwei Köpfe, alle Werte 0, dort 136 P-Belegungen); n = 14: 1 792 (1 024 P) und 8 256 (8 128 P); n = 16: 3 584 (2 048 P) und 32 640 (32 896 P); n = 18: 15 360 (8 192 P) und 130 816 (131 328 P); n = 20: 61 440 (32 768 P) und 524 800 (523 776 P). Zwei Köpfe auf einmal: P genau bei Kopfzahl modulo 4 in {0, 1} (n bis 20), P-Zahl 32 896 bei n = 16. Das ist keine Summe von Einzelmünzen. | `test_coins.py`, `test_claims.py` |
 | Nim lernen: Handnetz | Mit 3k ReLU-Einheiten **0 Fehler** auf allen 8^k Stellungen für k = 2 bis 5 und auf Zufallsstellungen für k = 6 bis 12; die Regel ist darstellbar. | `test_net.py`, `test_claims.py` |
 | Nim lernen: trainiertes Netz (Test auf ungesehenen Stellungen, Test-Median über 5 Zufalls-Seeds; Kennzahl je Zufalls-Seed: Mittel aus Trefferquote auf P und auf N) | k = 3: 0,976 (nur 170 Teststellungen); k = 4: 1,000; k = 5: 1,000; k = 6: 1,000; k = 7: 0,873 (kleinster 0,722, größter 0,969); k = 8: 0,654 (0,510 bis 0,716); k = 9: 0,501 (0,493 bis 0,639; vier von fünf Zufalls-Seeds unter 0,51); k = 10: 0,506; k = 11: 0,496; k = 12: 0,502. Der Übergang liegt in diesem Aufbau bei k = 7 bis 9 und ist verschmiert; welcher Regler ihn verursacht, ist nicht getrennt. | `test_claims.py` (Band), `tools/nim_make_tables.py --check --netz` |
@@ -80,19 +78,19 @@ Vergleich mit dem Plan (alle Plan-Zahlen waren Vormessungen, im Bau neu gemessen
 
 ## Ehrliche Grenzen
 
-* Bouton ist hier an 16 Zellen und den Zellen der App geprüft, nicht bewiesen; einen Beweis zeigt die App nicht, der Satz steht als Literatur (Bouton 1901/02, Lesestufe T).
+* Bouton ist hier an 16 Zellen und den Zellen der App geprüft, nicht bewiesen; die App gibt nur eine Begründung in Kurzform. Der Satz stammt von Bouton (1901/02): Er führt den Beweis für drei Haufen aus und gibt die Regel für beliebig viele an.
 * Nur das Normalspiel; Misère ist nicht gemessen.
 * Zeiten: eine Größenordnung dieses Rechners, in einem Test nie geprüft; die Laufzeit auf der Streamlit Cloud ist nicht gemessen.
 * Das trainierte Netz ist **ein** Aufbau (128 tanh-Einheiten, Adam, Lernrate 0,003, 3 Bit je Haufen). Dezimal und one-hot sind nur bei k = 3, 5 und 8, der Vollbatch-Aufbau nur bei k = 5 und 8 gemessen. Welcher Regler (Daten, Größe, Schritte, Kodierung) den Übergang bei k = 7 bis 9 verursacht, ist nicht getrennt; „Netze können Nim nicht lernen“ gilt nicht (bei k = 3 bis 6 lernen sie es, in diesem Aufbau); ebenso wenig gilt „ein Netz lernt Nim nur bis zu einer festen Haufenzahl“ allgemein, denn die Schwelle gehört zu diesem einen Aufbau. Bei k = 1 und 2 wurde nicht trainiert.
 * Die Netz-Tabelle ist die Messung eines Laufs; die Gleitkomma-Ergebnisse des Trainings hängen von der Plattform ab. Geprüft wird sie nur als Band.
 * Die Münzspiele sind bis n = 20 gerechnet; für größere n macht die Demo keine Aussage.
-* Literaturangaben (Bouton 1901/02; Turning Turtles und Ruler aus Winning Ways, 1982, Seitenangaben nicht geprüft) sind aus der Literatur, Zusammenfassung gelesen, vor Veröffentlichung am Original zu prüfen.
+* Literatur: C. L. Bouton, „Nim, a game with a complete mathematical theory“, Annals of Mathematics (2) 3 (1901/02), S. 35 bis 39; M. Ishikawa, T. Ohmoto, H. Tagawa, Y. Takayama, „Coin turning games on partially ordered sets“, arXiv 2602.13558 (2026; Turning Turtles und Ruler, die Zerlegung in Einzelmünzen nach H. Lenstra und der Wert der Münze beim Ruler). Den Wert i der Münze bei Turning Turtles nennt keine der beiden Arbeiten; die Demo rechnet ihn selbst.
 
 ## Verifikation
 
 **305 Tests** in `tests/` (pytest, Wahrheit und Orakel ohne XOR und mex, Behauptungen, AppTest):
 
-- **Kern:** Wahrheit gegen Handrechnung und gegen ein Orakel über geordnete Stellungen; Bouton auf jeder Stellung von 16 Zellen; Münzwahrheit gegen ein Orakel über Mengen von Köpfen; Einzelwerte über das Produktspiel gegen eine mex-Rekursion als zweiten Weg; Randfälle (k = 1, n = 0, n = 1, 2^b − 1 gegen 2^b, leere Belegung).
+- **Kern:** Wahrheit gegen Handrechnung und gegen ein Orakel über geordnete Stellungen; Bouton auf jeder Stellung von 16 Zellen; Münzwahrheit gegen ein Orakel über Mengen von Köpfen; Einzelwerte aus der Summe mit einem Nim-Haufen gegen eine mex-Rekursion als zweiten Weg; Randfälle (k = 1, n = 0, n = 1, 2^b − 1 gegen 2^b, leere Belegung).
 - **Netz:** Handnetz gegen Wahrheit und gegen den skalaren Rechenweg, Rückwärtsschritt gegen finite Differenzen, Trennung von Trainings- und Teststellungen (mit den Anteilen P je Haufenzahl), vektorisierter Zufallsblock bitgleich zur Einzelziehung, Mutationsprobe mit einem verstellten Gewicht.
 - **Behauptungen:** jede Zählzahl dieser README in `tests/test_claims.py` oder den dort genannten Tests; eingefrorene Tabellen gegen Neurechnung; die Netz-Tabelle als Band; Zeiten gar nicht.
 - **Presets:** vollständig, Werte innerhalb der Reglergrenzen, Standard-Preset gleich Standardeinstellung, jedes Preset zeigt die Verdikt-Zeile, die sein Name sagt.
@@ -111,7 +109,7 @@ Vergleich mit dem Plan (alle Plan-Zahlen waren Vormessungen, im Bau neu gemessen
 | `modul_frisch.py` | Neuladen der Hilfsmodule nach einem Update |
 | `nim_truth.py` | Wahrheit: Rückwärtsinduktion über Multimengen, Gewichte, Gewinnzüge |
 | `nim_core.py` | Nim-Summe, Kandidatenregeln, Vergleich mit der Wahrheit, Zähleinheiten, Live-Grenze |
-| `nim_coins.py` | Münzspiele: Wahrheit über Bitmasken, Wertetabellen, Einzelwerte über das Produktspiel |
+| `nim_coins.py` | Münzspiele: Wahrheit über Bitmasken, Wertetabellen, Einzelwerte aus der Summe mit einem Nim-Haufen |
 | `nim_net.py` | Kodierung, Handnetz, Zufallsblöcke aus SplitMix64 |
 | `nim_rng.py` | SplitMix64 (unveränderte Kopie der Vorlage) |
 | `nim_constants.py` | Regler-Grenzen, feste Annahmen, Presets |
